@@ -291,7 +291,7 @@ addEventListener('pointerdown',e=>document.querySelectorAll('.on').forEach(c=>{i
 addEventListener('hashchange',route);route();
 
 const world=$('world');world.classList.add('dim');world.inert=true;
-$('ready').onclick=()=>{$('veil').classList.add('go');setTimeout(()=>{$('gate').remove();world.classList.remove('dim');world.inert=false;route();},700);};
+$('ready').onclick=()=>{$('veil').classList.add('go');setTimeout(()=>{$('gate').remove();world.classList.remove('dim');world.inert=false;location.hash='home';route();},700);};
 $('ready').focus();
 </script>
 <!-- YOUR PHOTOS, stored as code. No need to edit. -->
