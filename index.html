@@ -2,328 +2,168 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aseem Aryal, Senior Copywriter</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aseem Aryal's Content World</title>
+<meta name="claude:search" content="Aseem Aryal’s portfolio as a senior copywriter and content creator. Visitors enter through a gate, choose between two sides, and find work, hiring and social pages. Dark violet glowing design.">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;800&display=swap" rel="stylesheet">
 <style>
-:root{--blue:#2436d9;--ink:#0d1240;--butter:#ffd84d;--tomato:#ff5a3c;--white:#fff}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{background:var(--blue);color:var(--white);font:18px/1.55 'Bricolage Grotesque',system-ui,sans-serif}
-section{padding:80px max(20px,calc((100% - 1040px)/2))}
-h1,h2{line-height:.95;font-stretch:75%;font-weight:800}
-h1{font-size:clamp(3rem,10vw,7.5rem)}
-h2{font-size:clamp(2.4rem,6vw,4.5rem);margin-bottom:24px}
-p{max-width:62ch}
-a{color:inherit}
-button{font:inherit;font-weight:700;cursor:pointer;border:2px solid currentColor;background:none;color:inherit;padding:10px 20px;border-radius:40px}
-button:hover,button.on{background:var(--butter);border-color:var(--butter);color:var(--ink)}
-:focus-visible{outline:3px solid var(--tomato);outline-offset:3px}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-canvas{display:block;width:100%;aspect-ratio:1000/380;margin:24px 0;touch-action:pan-y;cursor:crosshair}
-.yellow{background:var(--butter);color:var(--ink)}
-.yellow button:hover{background:var(--ink);border-color:var(--ink);color:var(--white)}
-.red{background:var(--tomato);color:var(--ink)}
-.dark{background:var(--ink)}
-#wall{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;max-width:520px;margin:24px 0}
-#wall button{aspect-ratio:1;padding:0;border-radius:4px;border-width:1px;font-size:.7rem}
-#wall button.seen{background:var(--tomato);border-color:var(--tomato);color:var(--ink)}
-.big{font-size:clamp(1.8rem,4.5vw,3.2rem);font-weight:700;line-height:1.1;min-height:3.3em;max-width:22ch}
-input[type=range]{width:100%;max-width:520px;accent-color:var(--ink);margin:16px 0}
-ol{list-style:none;padding:0}
-li{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:22px 0;border-top:2px solid}
-li b{font-size:1.4rem;line-height:1.2;display:block}
-.me{width:160px;height:160px;border-radius:50%;object-fit:cover;border:4px solid var(--butter);margin-bottom:20px}
-#gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
-figure img,.empty{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px}
-.empty{display:grid;place-items:center;border:2px dashed;text-align:center;padding:16px}
-@media(max-width:640px){li{grid-template-columns:1fr;gap:4px}section{padding-block:56px}}
-button{transition:transform .2s,box-shadow .2s}
-.row button:hover,#blocks button:hover{transform:translate(-4px,-4px) rotate(-2deg);box-shadow:6px 6px 0 var(--tomato)}
-.row button:active{transform:none;box-shadow:none}
-#wall button:hover{transform:scale(1.35) rotate(8deg)}
-nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:10px;background:var(--ink)}
-nav a{padding:4px 16px;border-radius:30px;text-decoration:none;font-weight:700;transition:transform .2s}
-nav a:hover{background:var(--butter);color:var(--ink);transform:rotate(-5deg) scale(1.1)}
-#me{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;margin-top:32px}
-.pola{width:220px;background:#fff;color:var(--ink);padding:10px 10px 14px;text-align:center;font-weight:700;rotate:-4deg;transition:rotate .3s,scale .3s}
-.pola:nth-child(even){rotate:5deg}
-.pola:hover,.pola:focus{rotate:0deg;scale:1.1;z-index:2}
-.pola img,.pola .empty{width:100%;aspect-ratio:1;object-fit:cover;border-radius:0}
-.pola img{filter:grayscale(1);transition:filter .3s}
-.pola:hover img,.pola:focus img{filter:none}
-#blocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:24px}
-#blocks button{height:160px;border-radius:12px;border:0;color:var(--ink);font-size:1.5rem;line-height:1.15;background:var(--butter)}
-#blocks button:nth-child(3n+2){background:var(--tomato)}
-#blocks button:nth-child(3n){background:#fff}
-#blocks button:hover,#blocks button:focus-visible{box-shadow:8px 8px 0 var(--ink)}
-#blocks .back,#blocks button:hover .front,#blocks button:focus .front{display:none}
-#blocks button:hover .back,#blocks button:focus .back{display:block;font-size:1.1rem}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-:root{--blue:#070818;--ink:#12143a;--butter:#ffc42e;--tomato:#ff3d6e}
-body>section:first-of-type{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 75% 0,#ffc42e66,#6a2cff55 30%,transparent 65%)}
-body>section:first-of-type::after{content:"";position:absolute;inset:auto 0 0;height:45%;z-index:-1;background:linear-gradient(#5b7cff55,transparent);clip-path:polygon(0 100%,0 75%,18% 40%,28% 58%,52% 0,66% 45%,75% 32%,100% 80%,100% 100%)}
-h1,h2{text-shadow:0 0 30px #ffc42e55}
-.yellow h2,.red h2{text-shadow:none}
-#dust{position:fixed;inset:0;width:100%;height:100%;aspect-ratio:auto;margin:0;pointer-events:none;z-index:4}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:24px}
-.card{border:1px solid #ffc42e66;border-radius:12px;padding:20px;transition:transform .25s,box-shadow .25s}
-.card:hover{transform:translateY(-6px);box-shadow:0 0 32px #ffc42e66}
-.card b{display:block;font-size:2rem;line-height:1.15}
-input[type=search]{font:inherit;width:100%;max-width:420px;padding:10px 18px;border-radius:40px;border:0}
+body{background:radial-gradient(ellipse at 50% 0,#160a33,#030305 60%) fixed;color:#dcd8ee;font:500 17px/1.6 Syne,sans-serif;min-height:100vh}
+a{color:inherit;text-decoration:none}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 24px}
+#aa{font-size:1.8rem;font-weight:800;letter-spacing:-.18em;text-shadow:0 0 18px #8b5cff,3px 3px 0 #3b1a8f;transition:.3s}
+#aa:hover{text-shadow:0 0 34px #c9b4ff,-3px 3px 0 #8b5cff}
+nav{display:flex;gap:22px;font-size:.85rem}nav a:hover{text-shadow:0 0 12px #c9b4ff}
+main{max-width:1000px;margin:auto;padding:24px 20px 80px;text-align:center;animation:in 1s}
+@keyframes in{from{opacity:0;filter:blur(16px)}}
+h1{font-size:clamp(2rem,6vw,4rem);line-height:1.05;text-shadow:0 0 40px #7b4dff}
+.btn{display:inline-block;font:inherit;color:inherit;background:none;border:1px solid #8b5cff;border-radius:40px;padding:10px 26px;margin:8px;cursor:pointer;transition:.3s}
+.btn:hover,.btn:focus-visible{background:#8b5cff;color:#000;box-shadow:0 0 34px #8b5cff}
+#world.dim{filter:blur(9px) brightness(.3)}
+#gate{position:fixed;inset:0;display:grid;place-items:center;padding:20px;z-index:5}
+#gate div{background:#07060fee;border:1px solid #8b5cff66;border-radius:20px;padding:40px 28px;max-width:420px;text-align:center;box-shadow:0 0 80px #4a1fb888;animation:in 1s}
+#veil{position:fixed;inset:0;background:radial-gradient(circle,transparent,#000 30%);pointer-events:none;opacity:0;z-index:9}
+#veil.go{animation:dive 1.4s ease-in-out}
+@keyframes dive{0%{opacity:0;transform:scale(5)}50%{opacity:1;transform:scale(1);background:#000}100%{opacity:0;transform:scale(5)}}
+.twins{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.twin{display:flex;flex-direction:column;align-items:center;border-radius:200px 200px 20px 20px;padding:24px 10px;border:1px solid #8b5cff33;transition:.5s}
+.twin i{font-style:normal;font-size:clamp(4rem,16vw,10rem);line-height:1.6;opacity:.35;transition:.5s}
+.twin:hover,.twin:focus-visible{box-shadow:0 0 60px #5a22e0aa;background:#12092b}
+.twin:hover i,.twin:focus-visible i{opacity:1;text-shadow:0 0 30px #8b5cff;transform:scale(1.1)}
+.twin b{font-size:clamp(1.1rem,3vw,1.8rem)}
+.num{font-size:clamp(3rem,13vw,8rem);font-weight:800;text-shadow:0 0 40px #7b4dff}
+.list{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin:28px 0}
+.item{width:260px;min-height:120px;display:grid;place-content:center;padding:20px;border-bottom:1px solid #8b5cff;transition:.3s}
+.item:hover{translate:0 -8px;box-shadow:0 18px 30px -16px #8b5cff}
+.planet{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,#4a1fb8,#05040a 65%);animation:float 5s ease-in-out infinite;transition:scale .3s}
+.planet:nth-child(2n){animation-delay:-2.5s}.planet:hover{scale:1.15;box-shadow:0 0 50px #8b5cff}
+@keyframes float{50%{translate:0 -18px}}
+input,textarea{font:inherit;color:inherit;background:transparent;border:0;border-bottom:1px solid #8b5cff;width:100%;max-width:440px;padding:12px;margin:8px auto;display:block}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+h2{margin-top:56px;font-size:1.6rem}
+.item,.stat{font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid #8b5cff;cursor:pointer}
+.stat{width:220px;height:220px;border:1px solid #8b5cff55;border-radius:50%;padding:22px;transition:.4s;display:grid;place-content:center}
+.stat b{font-size:2.8rem}.stat:hover,.stat:focus-visible{scale:1.1;box-shadow:0 0 50px #8b5cff,inset 0 0 40px #4a1fb8}
+.hid{display:block;font-size:.85rem;opacity:0;transition:.4s}.got .hid{opacity:1}
+.got{background:#15092f}
+.chip{border:1px solid #8b5cff66;border-radius:40px;padding:10px 22px;transition:.3s}.chip:hover{box-shadow:0 0 28px #8b5cff;translate:0 -5px}
+progress{width:min(360px,100%);height:6px;accent-color:#8b5cff}
 </style>
 </head>
 <body>
-<nav><a href="#about">Meet me</a><a href="#skills">What I do</a><a href="#work">Work</a><a href="#words">Words</a><a href="#life">Life</a><a href="#hello">Say hi</a></nav>
-
-<section>
-  <img class="me" src="images/me.jpg" alt="Aseem Aryal" onerror="this.remove()">
-  <h1>Aseem Aryal writes. A lot.</h1>
-  <p style="margin-top:16px">Senior Copywriter at Prixa Digital. Every dot below is counted. Poke them, they’re only words.</p>
-  <canvas id="art" role="img"></canvas>
-  <p id="caption" aria-live="polite"></p>
-  <div class="row" id="modes"></div>
-</section>
-
-<section class="red" id="about">
-  <h2>The human behind the copy</h2>
-  <p style="font-size:1.6rem;font-weight:700" id="pname"></p>
-  <p id="prole"></p><p id="pbio"></p>
-  <div class="row" id="links"></div>
-  <div id="me"></div>
-</section>
-
-<section id="skills">
-  <h2>Poke a block</h2>
-  <div id="blocks"></div>
-</section>
-
-<section class="yellow">
-  <h2>100+ scripts. Pick a box.</h2>
-  <p>Each box is one script. Open one to get a line from the writer’s desk.</p>
-  <div id="wall"></div>
-  <p class="big" id="line" aria-live="polite">Go on. Number 1 is feeling lonely.</p>
-  <p id="count">0 of 100 opened</p>
-</section>
-
-<section class="dark">
-  <h2>Headline machine</h2>
-  <p class="big" id="head" aria-live="polite">Your brand, but people actually remember it.</p>
-  <div class="row">
-    <button id="spin">Write another</button>
-    <button id="voice">Read it aloud</button>
-  </div>
-</section>
-
-<section class="red">
-  <h2>How long would it take you to read my work?</h2>
-  <label for="sec">Seconds you spend on each copy: <b id="s">3</b></label><br>
-  <input type="range" id="sec" min="1" max="30" value="3">
-  <p class="big" id="time"></p>
-</section>
-
-<section class="dark" id="work">
-  <h2>The vault</h2>
-  <input type="search" id="find" placeholder="Search my work" aria-label="Search my work">
-  <div class="row" id="types"></div>
-  <div id="gallery" style="margin-top:24px"></div>
-  <div class="row"><button id="more">Show more</button></div>
-</section>
-
-<section id="words">
-  <h2>My words</h2><div class="cards" id="quotes"></div>
-  <h2 style="margin-top:56px">Highlights</h2><div class="cards" id="high"></div>
-</section>
-
-<section id="life" class="dark">
-  <h2>Life so far</h2><ol id="story"></ol>
-</section>
-
-<section>
-  <h2>The receipts</h2>
-  <ol>
-    <li><span>Now</span><div><b>Senior Copywriter, Prixa Digital</b>Big ideas, sharp lines, campaigns that sound like people.</div></li>
-    <li><span>From April 2026</span><div><b>Copywriter and Content Creator, Brand Logiq</b>Digital campaigns, creative strategy, business development, work with video and design teams.</div></li>
-    <li><span>July 2025 to April 2026</span><div><b>Creative Copywriter and CS Lead, Vertical Advertisements</b>Client communication, ad scripts, voiceovers, carousels, content calendars.</div></li>
-    <li><span>May to July 2025</span><div><b>Digital Marketing Intern, Nepmeds</b>SMS and email campaigns, SEO articles, social content.</div></li>
-  </ol>
-  <p style="margin-top:24px">Also on the shelf: an electrical engineering diploma, brand voice development, SEO, multimedia production, and Nepali, English and Hindi.</p>
-</section>
-
-<section class="yellow" id="hello">
-  <h2>Copy number 20,001 could be yours.</h2>
-  <p>Tell me what you’re selling. I’ll tell you how to say it.</p>
-  <div class="row"><a href="mailto:aseemaryal2020@gmail.com"><button tabindex="-1">Email Aseem</button></a></div>
-  <p style="margin-top:16px">aseemaryal2020@gmail.com</p>
-</section>
-
-<canvas id="dust" aria-hidden="true"></canvas>
-<script src="content.js"></script>
+<div id="world">
+<header><a id="aa" href="#home" aria-label="Home">AA</a><nav><a href="#contact">Hire me</a><a href="#social">Social</a></nav></header>
+<main id="app"></main>
+</div>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt"><div>
+  <p id="gt">You are trying to enter</p><h1>Aseem’s content world.</h1><br>
+  <button class="btn" id="ready">I am ready</button>
+</div></div>
+<div id="veil"></div>
 <script>
-// ===== EDIT YOUR NUMBERS HERE =====
-const STATS = [
-  {label:'Copies',   show:'20,000+', dots:20000, size:2,  text:'20,000 dots for 20,000+ copies.'},
-  {label:'Scripts',  show:'100+',    dots:100,   size:14, text:'100 dots for 100+ scripts.'},
-  {label:'Years',    show:'3–4',     dots:4,     size:46, text:'4 dots for 3 to 4 years. Small number, busy calendar.'}
-];
-const LINES = [
-  'Hook first. Manners later.','If it needs explaining, rewrite it.','Short line. Long memory.',
-  'The draft was bad. The fifth one slaps.','Nobody scrolls back for boring.','Say less. Sell more.',
-  'A voiceover is copy wearing headphones.','Deadline: the finest muse.','Cut the adjective. Keep the feeling.',
-  'Engineered like a circuit, written like a friend.'
-];
-const HEADS = [
-  'Your brand, but people actually remember it.','Words that do the night shift.',
-  'Stop the scroll. Start the story.','We had you at the first line.',
-  'Good products deserve better sentences.','Less noise. More “wait, say that again.”'
-];
-// Personal photos in the images folder, with captions
-const PHOTOS = [['me1.jpg','Me, thinking of a hook'],['me2.jpg','Off the clock'],['me3.jpg','Chiya first'],['me4.jpg','On set']];
-// Front of the block, then what shows on hover
-const BLOCKS = [
-  ['Copywriting','Lines that sell without shouting.'],
-  ['Scripts','100+ written. Cameras approve.'],
-  ['Voiceovers','Words made for the ear.'],
-  ['Content','Posts people stop for.'],
-  ['Strategy','An engineer’s plan, a writer’s mood.'],
-  ['SEO','Found by Google, liked by humans.']
-];
-// ==================================
+// ===================== EDIT YOUR CONTENT HERE =====================
+const SITE = {
+  profile: {
+    name: 'Aseem Aryal',
+    role: 'Senior Copywriter, Prixa Digital',
+    bio: 'An engineer’s mind with a writer’s pulse. I build campaigns with structure and spark.'
+  },
+  links: { Facebook: '', Instagram: '', LinkedIn: '', Email: 'mailto:aseemaryal2020@gmail.com' }, // paste full https:// links
+  words: [ // your best copy lines (these are samples)
+    'Some brands shout. Yours will be remembered.',
+    'Climb past the noise.',
+    'Small words. Summit energy.'
+  ],
+  highlights: [
+    ['20,000+', 'copies written'],
+    ['100+', 'scripts'],
+    ['3–4', 'years of craft']
+  ],
+  life: [ // adventure chapters: [level, title, story]
+    ['LVL 1', 'The Spark', 'A kid finds out that words can move people.'],
+    ['LVL 2', 'The Circuit', 'Engineering training. Structure becomes a weapon.'],
+    ['LVL 3', 'The Script Forge', '100+ scripts. Some fought back.'],
+    ['LVL 4', 'The 20,000', 'Copy after copy until the voice got sharp.'],
+    ['BOSS', 'Prixa Digital', 'Senior Copywriter. The mission continues.']
+  ],
+  work: [ // add one line per project: image goes in the images folder
+    {title: 'Empty frame I', type: 'Copy', image: 'work1.jpg', link: ''},
+    {title: 'Empty frame II', type: 'Content', image: 'work2.jpg', link: ''},
+    {title: 'Empty frame III', type: 'Art', image: 'work3.jpg', link: ''}
+  ],
+  stats: [ // [number, label, hidden line]
+    [20000, 'copies written', 'Hooks, captions, headlines and the lines in between.'],
+    [250, 'scripts', 'Ad films, reels and voiceovers.'],
+    [70, 'brands', 'Different voices, one sharp pen.'],
+    [4, 'years in marketing', 'Campaigns, clients and deadlines.']
+  ],
+  industries: ['FMCG', 'Finance', 'Capital Markets', 'Automobile', 'Health', 'E-commerce'],
+  skills: [ // [name, what it means]
+    ['Campaigns', 'One big idea, every channel.'],
+    ['Ad scripts', 'Written to be watched.'],
+    ['Voiceovers', 'Words made for the ear.'],
+    ['Social copy', 'Built to stop the scroll.'],
+    ['Brand voice', 'So you sound like you.'],
+    ['SEO writing', 'Found by search, liked by people.'],
+    ['SMS and email', 'Personal, even at scale.'],
+    ['Content calendars', 'A month with a plan.']
+  ],
+  process: [['Brief', 'I listen.'], ['Dig', 'I find the human truth.'], ['Write', 'Many lines, few survive.'], ['Launch', 'It meets the world.']],
+  blocks: [ // ADD NEW CONTENT HERE. page can be: home, copy, create, contact, social
+    {page: 'copy', title: 'A new block', text: 'Write anything here.', link: ''}
+  ]
+};
+// ================= NO NEED TO EDIT BELOW THIS =====================
+const $=id=>document.getElementById(id),app=$('app');
+const el=(t,x,p,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;p.appendChild(e);return e;};
+let tick;
+function count(to,label){const n=el('div','0',app,'num');el('p',label,app);let v=0;tick=setInterval(()=>{v=Math.min(to,v+Math.ceil(to/60));n.textContent=v.toLocaleString()+'+';if(v===to)clearInterval(tick);},24);}
+function work(types){const l=el('div','',app,'list');SITE.work.filter(w=>types.includes(w.type)).forEach(w=>{const a=el(w.link?'a':'div','',l,'item');if(w.link){a.href=w.link;a.target='_blank';a.rel='noopener';}
+  const i=el('img','',a);i.alt='';i.style.maxWidth='100%';i.onerror=()=>i.remove();i.src='images/'+w.image;el('b',w.title,a);el('small',w.type,a);});}
+function hire(text,type){const a=el('a',text,app,'btn');a.href='#contact-'+type;}
 
-const $ = id => document.getElementById(id);
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const cv = $('art'), ctx = cv.getContext('2d');
-cv.width = 1000; cv.height = 380;
-let dots = [], cur = STATS[0], mouse = {x:-999,y:-999};
-
-function shape(stat){
-  cur = stat;
-  const o = document.createElement('canvas'); o.width = 1000; o.height = 380;
-  const c = o.getContext('2d', {willReadFrequently:true});
-  c.font = "800 320px 'Bricolage Grotesque', Impact, sans-serif";
-  c.textAlign = 'center'; c.textBaseline = 'middle';
-  c.fillText(stat.show, 500, 200, 960);
-  const d = c.getImageData(0,0,1000,380).data, pts = [];
-  for(let y=0;y<380;y+=2) for(let x=0;x<1000;x+=2) if(d[(y*1000+x)*4+3]>128) pts.push([x,y]);
-  for(let i=pts.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[pts[i],pts[j]]=[pts[j],pts[i]];}
-  dots = Array.from({length:stat.dots}, (_,i) => {
-    const [tx,ty] = pts[Math.floor(i*pts.length/stat.dots) % pts.length];
-    const old = dots[i];
-    return {tx,ty, x: calm?tx:(old?old.x:Math.random()*1000), y: calm?ty:(old?old.y:Math.random()*380), vx:0, vy:0};
-  });
-  $('caption').textContent = stat.text;
-  cv.setAttribute('aria-label', stat.show + ' ' + stat.label.toLowerCase() + ', drawn in dots');
-  [...$('modes').children].forEach((b,i) => b.classList.toggle('on', STATS[i]===stat));
-}
-
-function draw(){
-  ctx.clearRect(0,0,1000,380);
-  const s = cur.size;
-  dots.forEach((p,i) => {
-    if(!calm){
-      const dx = p.x-mouse.x, dy = p.y-mouse.y, q = dx*dx+dy*dy;
-      if(q<4900){const f=(4900-q)/4900*4, m=Math.sqrt(q)||1; p.vx+=dx/m*f; p.vy+=dy/m*f;}
-      p.vx = (p.vx+(p.tx-p.x)*.03)*.85; p.vy = (p.vy+(p.ty-p.y)*.03)*.85;
-      p.x += p.vx; p.y += p.vy;
-    }
-    ctx.fillStyle = i%9===0 ? '#ff5a3c' : i%4===0 ? '#ffd84d' : '#fff';
-    ctx.fillRect(p.x-s/2, p.y-s/2, s, s);
-  });
-  requestAnimationFrame(draw);
-}
-
-function point(e){const r=cv.getBoundingClientRect(); mouse={x:(e.clientX-r.left)*1000/r.width, y:(e.clientY-r.top)*380/r.height};}
-cv.onpointermove = point;
-cv.onpointerleave = cv.onpointerup = () => mouse={x:-999,y:-999};
-cv.onpointerdown = e => { point(e); if(!calm) dots.forEach(p => {p.vx+=(Math.random()-.5)*60; p.vy+=(Math.random()-.5)*60;}); };
-
-STATS.forEach(s => { const b=document.createElement('button'); b.textContent=s.label; b.onclick=()=>shape(s); $('modes').appendChild(b); });
-document.fonts.load("800 320px 'Bricolage Grotesque'").finally(() => { shape(STATS[0]); draw(); });
-
-let seen = 0;
-for(let n=1;n<=100;n++){
-  const b = document.createElement('button'); b.textContent = n;
-  b.onclick = () => {
-    if(!b.classList.contains('seen')){b.classList.add('seen'); seen++;}
-    $('line').textContent = LINES[(n-1)%LINES.length];
-    $('count').textContent = seen===100 ? 'All 100 opened. You clearly love reading. Hire me.' : seen+' of 100 opened';
-  };
-  $('wall').appendChild(b);
-}
-
-PHOTOS.forEach(([file,caption]) => {
-  const f = document.createElement('figure'), img = new Image(), c = document.createElement('figcaption');
-  f.className = 'pola'; f.tabIndex = 0; img.alt = c.textContent = caption;
-  img.onerror = () => { const d=document.createElement('div'); d.className='empty'; d.textContent='Add images/'+file; img.replaceWith(d); };
-  img.src = 'images/' + file;
-  f.append(img,c); $('me').appendChild(f);
-});
-BLOCKS.forEach(([front,back]) => {
-  const b = document.createElement('button');
-  b.innerHTML = `<span class="front">${front}</span><span class="back">${back}</span>`;
-  b.onclick = () => b.focus();
-  $('blocks').appendChild(b);
-});
-
-const el = (tag,text,parent,cls) => { const e=document.createElement(tag); if(text) e.textContent=text; if(cls) e.className=cls; parent.appendChild(e); return e; };
-['name','role','bio'].forEach(k => $('p'+k).textContent = SITE.profile[k]);
-Object.entries(SITE.links).forEach(([name,url]) => {
-  const a = el('a','',$('links')), b = el('button',name,a); b.tabIndex = -1;
-  if(url){ a.href=url; a.target='_blank'; a.rel='noopener'; } else { a.href='#about'; b.title='Add this link in content.js'; }
-});
-SITE.words.forEach(w => el('b',w,el('div','',$('quotes'),'card')).style.fontSize='1.4rem');
-SITE.highlights.forEach(([n,t]) => { const c=el('div','',$('high'),'card'); el('b',n,c); el('span',t,c); });
-SITE.life.forEach(([when,title,text]) => { const li=el('li','',$('story')); el('span',when,li); const d=el('div','',li); el('b',title,d); el('span',text,d); });
-
-let type = 'All', limit = 12;
-function vault(){
-  const q = $('find').value.toLowerCase();
-  const list = SITE.work.filter(w => (type==='All'||w.type===type) && (w.title+' '+w.type).toLowerCase().includes(q));
-  $('gallery').textContent = '';
-  list.slice(0,limit).forEach(w => {
-    const f = el('figure','',$('gallery'),'card'), a = el('a','',f), img = el('img','',a);
-    if(w.link){ a.href=w.link; a.target='_blank'; a.rel='noopener'; }
-    img.loading = 'lazy'; img.alt = w.title;
-    img.onerror = () => { const d=document.createElement('div'); d.className='empty'; d.textContent='Add images/'+w.image; img.replaceWith(d); };
-    img.src = 'images/' + w.image;
-    el('figcaption',w.title,f);
-  });
-  if(!list.length) el('p','Nothing matches yet. Try another word.',$('gallery'));
-  $('more').hidden = list.length <= limit;
-}
-['All',...new Set(SITE.work.map(w=>w.type))].forEach(t => {
-  const b = el('button',t,$('types'),t==='All'?'on':'');
-  b.onclick = () => { type=t; limit=12; [...$('types').children].forEach(x=>x.classList.toggle('on',x===b)); vault(); };
-});
-$('find').oninput = () => { limit=12; vault(); };
-$('more').onclick = () => { limit+=12; vault(); };
-vault();
-
-if(!calm){
-  const c = $('dust'), g = c.getContext('2d');
-  const size = () => { c.width=innerWidth; c.height=innerHeight; }; size(); addEventListener('resize',size);
-  const motes = Array.from({length:60},() => [Math.random(),Math.random(),Math.random()*2+.5]);
-  (function float(){
-    g.clearRect(0,0,c.width,c.height); g.fillStyle='#ffd87a99';
-    motes.forEach(m => { m[1]=(m[1]-m[2]*.0004+1)%1; g.beginPath(); g.arc(m[0]*c.width,m[1]*c.height,m[2],0,7); g.fill(); });
-    requestAnimationFrame(float);
-  })();
-}
-
-let h = 0;
-$('spin').onclick = () => $('head').textContent = HEADS[++h % HEADS.length];
-$('voice').onclick = () => {
-  if(!window.speechSynthesis) return;
-  speechSynthesis.cancel();
-  speechSynthesis.speak(new SpeechSynthesisUtterance($('head').textContent));
+const PAGES={
+  home(){el('h1','Aseem Aryal',app);
+    const t=el('div','',app,'twins');
+    [['copy','✒','Sr. Copywriter'],['create','✦','Creator Ashu']].forEach(([to,sign,name])=>{
+      const a=el('a','',t,'twin');a.href='#'+to;el('i',sign,a);el('b',name,a);});},
+  copy(){el('h1','Sr. Copywriter',app);el('p','Hover or tap every orb to unlock it.',app);
+    const meter=el('p','',app),bar=el('progress','',app),seen=new Set(),total=SITE.stats.length+SITE.skills.length;bar.max=total;bar.setAttribute('aria-label','Unlocked');
+    const update=()=>{bar.value=seen.size;meter.textContent=seen.size===total?'★ All unlocked. You clearly need a copywriter.':`${seen.size} / ${total} unlocked`;};
+    const card=(front,back,box,cls)=>{const b=el('button','',box,cls);b.type='button';const f=el('b',front,b),h=el('span',back,b,'hid');
+      b.onpointerenter=b.onfocus=b.onclick=()=>{b.classList.add('got');seen.add(front);update();};return f;};
+    const big=el('div','',app,'list');
+    SITE.stats.forEach(([n,label,line])=>{const f=card(n.toLocaleString()+'+',label+'. '+line,big,'stat');});update();
+    el('h2','Worlds I have written for',app);const ind=el('div','',app,'list');SITE.industries.forEach(x=>el('span',x,ind,'chip'));
+    el('h2','Powers',app);const sk=el('div','',app,'list');SITE.skills.forEach(([n,d])=>card(n,d,sk,'item'));
+    el('h2','How a line is born',app);const pr=el('div','',app,'list');SITE.process.forEach(([n,d],k)=>{const c=el('div','',pr,'chip');el('b',`${k+1}. ${n} `,c);el('span',d,c);});
+    el('h2','Words and work',app);const l=el('div','',app,'list');SITE.words.forEach(w=>el('p',w,l,'item'));work(['Copy']);hire('Hire the Sr. Copywriter','copy');},
+  create(){el('h1','Creator Ashu',app);el('p','This world is still being built.',app);work(['Content','Art']);hire('Work with Creator Ashu','create');},
+  contact(type){el('h1','Who do you need?',app);const row=el('div','',app);let who=type==='create'?'Creator Ashu':'Sr. Copywriter';
+    const picks=['Sr. Copywriter','Creator Ashu'].map(n=>{const b=el('button',n,row,'btn');b.type='button';b.onclick=()=>{who=n;mark();};return b;});
+    const mark=()=>picks.forEach(b=>{const on=b.textContent===who;b.style.background=on?'#8b5cff':'';b.style.color=on?'#000':'';b.setAttribute('aria-pressed',on);});mark();
+    const f=el('form','',app),name=el('input','',f),msg=el('textarea','',f);
+    name.placeholder='Your name';msg.placeholder='What are we making?';name.required=msg.required=true;name.setAttribute('aria-label','Your name');msg.setAttribute('aria-label','Your project');
+    el('button','Send',f,'btn');el('p','Opens your email app.',f);
+    f.onsubmit=e=>{e.preventDefault();location.href=SITE.links.Email+'?subject='+encodeURIComponent(`Hiring the ${who}: ${name.value}`)+'&body='+encodeURIComponent(msg.value);};},
+  social(){el('h1','My orbit',app);el('p','Pick a planet.',app);const l=el('div','',app,'list');l.style.gap='40px';
+    Object.entries(SITE.links).forEach(([n,u])=>{const a=el('a',n,l,'planet');if(u){a.href=u;if(!u.startsWith('mailto')){a.target='_blank';a.rel='noopener';}}else{a.href='#social';a.title='Link coming soon';}});}
 };
 
-function time(){
-  const s = +$('sec').value;
-  $('s').textContent = s;
-  $('time').textContent = `${(20000*s/3600).toFixed(1)} hours, non-stop. No chiya breaks.`;
+function route(){
+  clearInterval(tick);app.textContent='';
+  let [p,arg]=location.hash.slice(1).split('-');if(!PAGES[p])p='home';
+  app.style.animation='none';app.offsetWidth;app.style.animation='';
+  PAGES[p](arg);
+  const extra=el('div','',app,'list');
+  SITE.blocks.filter(b=>b.page===p).forEach(b=>{const d=el(b.link?'a':'div','',extra,'item');if(b.link){d.href=b.link;d.target='_blank';d.rel='noopener';}el('b',b.title,d);el('span',b.text,d);});
+  scrollTo(0,0);
 }
-$('sec').oninput = time; time();
+addEventListener('hashchange',route);route();
+
+const world=$('world');world.classList.add('dim');world.inert=true;
+$('ready').onclick=()=>{$('veil').classList.add('go');setTimeout(()=>{$('gate').remove();world.classList.remove('dim');world.inert=false;route();},700);};
+$('ready').focus();
 </script>
 </body>
 </html>
