@@ -48,6 +48,26 @@ h2{margin-top:56px;font-size:1.6rem}
 .got{background:#15092f}
 .chip{border:1px solid #8b5cff66;border-radius:40px;padding:10px 22px;transition:.3s}.chip:hover{box-shadow:0 0 28px #8b5cff;translate:0 -5px}
 progress{width:min(360px,100%);height:6px;accent-color:#8b5cff}
+main{max-width:920px}
+h1{font-size:clamp(2rem,7vw,3.5rem)}
+h2{font-size:1.35rem;margin-top:44px}
+.twins{max-width:640px;margin-inline:auto}
+.twin{padding:14px 14px 20px}
+.door,.pic{width:100%;aspect-ratio:4/5;overflow:hidden;display:grid;place-items:center;background:linear-gradient(#1a0b3d,#05040a);font-size:.75rem}
+.door{border-radius:200px 200px 12px 12px;margin-bottom:12px}
+.pic{border-radius:14px;border:1px solid #8b5cff55;transition:.4s}
+.door img,.pic img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.7);transition:.4s}
+.twin:hover .door img,.pic:hover img{filter:none;transform:scale(1.05)}
+.pic:hover{box-shadow:0 0 34px #8b5cff;translate:0 -6px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,40vw),1fr));gap:14px;margin-top:20px}
+.dots{display:block;width:100%;aspect-ratio:1000/340;touch-action:pan-y;cursor:crosshair}
+.stat{width:min(180px,40vw);height:min(180px,40vw);padding:14px}.stat b{font-size:clamp(1.4rem,5vw,2.2rem)}.stat .hid{font-size:.7rem;line-height:1.35}
+.list{gap:14px;margin:20px 0}
+.big{font-size:clamp(1.3rem,4vw,2rem);min-height:3.2em;margin-top:16px}
+body::before{content:"";position:fixed;inset:45% 0 0;z-index:-1;background:linear-gradient(#5b3bd833,transparent);clip-path:polygon(0 100%,0 75%,18% 40%,28% 58%,52% 0,66% 45%,75% 32%,100% 80%,100% 100%)}
+.mote{position:fixed;bottom:-10px;width:4px;height:4px;border-radius:50%;background:#c9b4ff;box-shadow:0 0 8px #8b5cff;pointer-events:none;animation:up linear infinite}
+@keyframes up{to{translate:40px -110vh;opacity:0}}
+@media(prefers-reduced-motion:reduce){.mote{display:none}}
 </style>
 </head>
 <body>
@@ -68,7 +88,7 @@ const SITE = {
     role: 'Senior Copywriter, Prixa Digital',
     bio: 'An engineer’s mind with a writer’s pulse. I build campaigns with structure and spark.'
   },
-  links: { Facebook: '', Instagram: 'https://www.instagram.com/ashu.in_frenzy/', LinkedIn: '', Email: 'mailto:aseemaryal2020@gmail.com' }, // paste full https:// links
+  links: { Facebook: ' https://www.facebook.com/ashimaryal17', Instagram: 'https://www.instagram.com/ashu.in_frenzy/', LinkedIn: 'https://www.linkedin.com/in/aseem-aryal-64b1092ba/', Email: 'mailto:aseemaryal2020@gmail.com' }, // paste full https:// links
   words: [ // your best copy lines (these are samples)
     'Some brands shout. Yours will be remembered.',
     'Climb past the noise.',
@@ -109,6 +129,12 @@ const SITE = {
     ['Content calendars', 'A month with a plan.']
   ],
   process: [['Brief', 'I listen.'], ['Dig', 'I find the human truth.'], ['Write', 'Many lines, few survive.'], ['Launch', 'It meets the world.']],
+  pictures: { // put files in an "images" folder next to index.html
+    doorCopy: 'copy.jpg', doorCreator: 'creator.jpg',
+    copy: ['copy1.jpg', 'copy2.jpg', 'copy3.jpg'],   // add more names any time
+    create: ['creator1.jpg', 'creator2.jpg', 'creator3.jpg']
+  },
+  headlines: ['Your brand, but people actually remember it.', 'Stop the scroll. Start the story.', 'We had you at the first line.'],
   blocks: [ // ADD NEW CONTENT HERE. page can be: home, copy, create, contact, social
     {page: 'copy', title: 'A new block', text: 'Write anything here.', link: ''}
   ]
@@ -120,14 +146,30 @@ let tick;
 function count(to,label){const n=el('div','0',app,'num');el('p',label,app);let v=0;tick=setInterval(()=>{v=Math.min(to,v+Math.ceil(to/60));n.textContent=v.toLocaleString()+'+';if(v===to)clearInterval(tick);},24);}
 function work(types){const l=el('div','',app,'list');SITE.work.filter(w=>types.includes(w.type)).forEach(w=>{const a=el(w.link?'a':'div','',l,'item');if(w.link){a.href=w.link;a.target='_blank';a.rel='noopener';}
   const i=el('img','',a);i.alt='';i.style.maxWidth='100%';i.onerror=()=>i.remove();i.src='images/'+w.image;el('b',w.title,a);el('small',w.type,a);});}
+function pic(file,box,cls){const d=el('div','',box,cls||'pic'),i=el('img','',d);i.alt='';i.onerror=()=>{i.remove();el('small','Add images/'+file,d);};i.src='images/'+file;}
+function gallery(list){const g=el('div','',app,'gal');list.forEach(f=>pic(f,g));}
+let frame;
+function dotArt(){
+  const cv=el('canvas','',app,'dots'),g=cv.getContext('2d',{willReadFrequently:true}),row=el('div','',app);cv.width=1000;cv.height=340;
+  cv.setAttribute('role','img');let P=[],m={x:-999,y:-999};
+  function shape(n){const t=n.toLocaleString()+'+';cv.setAttribute('aria-label',t);g.clearRect(0,0,1000,340);g.font='800 250px Syne,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,500,180,940);
+    const d=g.getImageData(0,0,1000,340).data,pts=[];for(let y=0;y<340;y+=3)for(let x=0;x<1000;x+=3)if(d[(y*1000+x)*4+3]>128)pts.push([x,y]);
+    P=pts.map(([tx,ty],i)=>({tx,ty,x:P[i]?P[i].x:Math.random()*1000,y:P[i]?P[i].y:Math.random()*340}));}
+  SITE.stats.forEach(([n,label])=>{el('button',label,row,'btn').onclick=()=>shape(n);});
+  cv.onpointermove=cv.onpointerdown=e=>{const r=cv.getBoundingClientRect();m={x:(e.clientX-r.left)*1000/r.width,y:(e.clientY-r.top)*340/r.height};};
+  cv.onpointerleave=cv.onpointerup=()=>m={x:-999,y:-999};
+  shape(SITE.stats[0][0]);
+  (function run(){g.clearRect(0,0,1000,340);P.forEach((p,i)=>{const dx=p.x-m.x,dy=p.y-m.y,q=Math.hypot(dx,dy);if(q<70){p.x+=dx/(q||1)*10;p.y+=dy/(q||1)*10;}
+    p.x+=(p.tx-p.x)*.07;p.y+=(p.ty-p.y)*.07;g.fillStyle=i%7?'#c9b4ff':'#fff';g.fillRect(p.x,p.y,2.5,2.5);});frame=requestAnimationFrame(run);})();
+}
 function hire(text,type){const a=el('a',text,app,'btn');a.href='#contact-'+type;}
 
 const PAGES={
   home(){el('h1','Aseem Aryal',app);
     const t=el('div','',app,'twins');
     [['copy','✒','Sr. Copywriter'],['create','✦','Creator Ashu']].forEach(([to,sign,name])=>{
-      const a=el('a','',t,'twin');a.href='#'+to;el('i',sign,a);el('b',name,a);});},
-  copy(){el('h1','Sr. Copywriter',app);el('p','Hover or tap every orb to unlock it.',app);
+      const a=el('a','',t,'twin');a.href='#'+to;pic(to==='copy'?SITE.pictures.doorCopy:SITE.pictures.doorCreator,a,'door');el('b',name,a);});},
+  copy(){el('h1','Sr. Copywriter',app);dotArt();el('p','Hover or tap every orb to unlock it.',app);
     const meter=el('p','',app),bar=el('progress','',app),seen=new Set(),total=SITE.stats.length+SITE.skills.length;bar.max=total;bar.setAttribute('aria-label','Unlocked');
     const update=()=>{bar.value=seen.size;meter.textContent=seen.size===total?'★ All unlocked. You clearly need a copywriter.':`${seen.size} / ${total} unlocked`;};
     const card=(front,back,box,cls)=>{const b=el('button','',box,cls);b.type='button';const f=el('b',front,b),h=el('span',back,b,'hid');
@@ -137,8 +179,9 @@ const PAGES={
     el('h2','Worlds I have written for',app);const ind=el('div','',app,'list');SITE.industries.forEach(x=>el('span',x,ind,'chip'));
     el('h2','Powers',app);const sk=el('div','',app,'list');SITE.skills.forEach(([n,d])=>card(n,d,sk,'item'));
     el('h2','How a line is born',app);const pr=el('div','',app,'list');SITE.process.forEach(([n,d],k)=>{const c=el('div','',pr,'chip');el('b',`${k+1}. ${n} `,c);el('span',d,c);});
-    el('h2','Words and work',app);const l=el('div','',app,'list');SITE.words.forEach(w=>el('p',w,l,'item'));work(['Copy']);hire('Hire the Sr. Copywriter','copy');},
-  create(){el('h1','Creator Ashu',app);el('p','This world is still being built.',app);work(['Content','Art']);hire('Work with Creator Ashu','create');},
+    el('h2','Headline machine',app);let h=0;const line=el('p',SITE.headlines[0],app,'big');line.setAttribute('aria-live','polite');el('button','Write another',app,'btn').onclick=()=>line.textContent=SITE.headlines[++h%SITE.headlines.length];
+    el('h2','Frames',app);gallery(SITE.pictures.copy);el('h2','Words and work',app);const l=el('div','',app,'list');SITE.words.forEach(w=>el('p',w,l,'item'));work(['Copy']);hire('Hire the Sr. Copywriter','copy');},
+  create(){el('h1','Creator Ashu',app);el('p','This world is still being built.',app);gallery(SITE.pictures.create);work(['Content','Art']);hire('Work with Creator Ashu','create');},
   contact(type){el('h1','Who do you need?',app);const row=el('div','',app);let who=type==='create'?'Creator Ashu':'Sr. Copywriter';
     const picks=['Sr. Copywriter','Creator Ashu'].map(n=>{const b=el('button',n,row,'btn');b.type='button';b.onclick=()=>{who=n;mark();};return b;});
     const mark=()=>picks.forEach(b=>{const on=b.textContent===who;b.style.background=on?'#8b5cff':'';b.style.color=on?'#000':'';b.setAttribute('aria-pressed',on);});mark();
@@ -151,7 +194,7 @@ const PAGES={
 };
 
 function route(){
-  clearInterval(tick);app.textContent='';
+  clearInterval(tick);cancelAnimationFrame(frame);app.textContent='';
   let [p,arg]=location.hash.slice(1).split('-');if(!PAGES[p])p='home';
   app.style.animation='none';app.offsetWidth;app.style.animation='';
   PAGES[p](arg);
@@ -159,6 +202,7 @@ function route(){
   SITE.blocks.filter(b=>b.page===p).forEach(b=>{const d=el(b.link?'a':'div','',extra,'item');if(b.link){d.href=b.link;d.target='_blank';d.rel='noopener';}el('b',b.title,d);el('span',b.text,d);});
   scrollTo(0,0);
 }
+for(let i=0;i<30;i++){const d=el('i','',document.body,'mote');d.style.left=Math.random()*100+'%';d.style.animationDuration=9+Math.random()*14+'s';d.style.animationDelay=-Math.random()*20+'s';}
 addEventListener('hashchange',route);route();
 
 const world=$('world');world.classList.add('dim');world.inert=true;
