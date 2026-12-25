@@ -68,6 +68,35 @@ body::before{content:"";position:fixed;inset:45% 0 0;z-index:-1;background:linea
 .mote{position:fixed;bottom:-10px;width:4px;height:4px;border-radius:50%;background:#c9b4ff;box-shadow:0 0 8px #8b5cff;pointer-events:none;animation:up linear infinite}
 @keyframes up{to{translate:40px -110vh;opacity:0}}
 @media(prefers-reduced-motion:reduce){.mote{display:none}}
+.stat,.list .item:is(button){display:grid;place-items:center;align-content:center}
+.stat>*,button.item>*{grid-area:1/1;transition:opacity .3s,transform .3s}
+.stat{--o:min(210px,42vw);width:var(--o);height:var(--o);padding:18px}
+.stat b{font-size:calc(var(--o)*.135);white-space:nowrap}
+.stat .hid,button.item .hid{opacity:0;font-size:.75rem;line-height:1.4}
+.stat.on>b,button.item.on>b{opacity:0;transform:scale(.6)}
+.stat.on .hid,button.item.on .hid{opacity:1}
+.stat.got{border-color:#8b5cff}
+.orbit{--s:min(560px,92vw);position:relative;width:var(--s);height:var(--s);margin:20px auto;border-radius:50%;background:radial-gradient(circle,#4a1fb855,transparent 60%)}
+.orbit::before,.orbit::after{content:"";position:absolute;inset:23%;border:1px dashed #8b5cff66;border-radius:50%}
+.orbit::after{inset:7%}
+.core{position:absolute;inset:0;margin:auto;width:23%;height:23%;border-radius:50%;display:grid;place-items:center;font-weight:800;background:radial-gradient(circle at 30% 30%,#8b5cff,#14082f 70%);box-shadow:0 0 60px #8b5cff}
+.sat{--r:calc(var(--s)*.27);position:absolute;top:50%;left:50%;width:74px;height:74px;margin:-37px;border-radius:50%;display:grid;place-items:center;background:#0d0820;border:1px solid #8b5cff;box-shadow:0 0 18px #8b5cff88;transform:rotate(var(--a)) translate(var(--r)) rotate(calc(-1*var(--a)));animation:orbit 40s linear infinite}
+.sat.far{--r:calc(var(--s)*.43)}
+.sat em{font-style:normal;font-size:1.6rem}
+.sat span{position:absolute;top:100%;font-size:.65rem;white-space:nowrap;margin-top:4px}
+.sat:hover,.sat:focus-visible{background:#8b5cff;color:#000;box-shadow:0 0 45px #c9b4ff;z-index:2}
+.sat:hover span{color:#fff}.sat.soon{opacity:.5}
+.orbit:hover .sat{animation-play-state:paused}
+@keyframes orbit{to{transform:rotate(calc(var(--a) + 360deg)) translate(var(--r)) rotate(calc(-1*var(--a) - 360deg))}}
+.reels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,42vw),200px));justify-content:center;gap:18px;margin-top:20px}
+.reel{aspect-ratio:9/14;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:16px 10px;border-radius:26px;border:1px solid #8b5cff66;background:linear-gradient(160deg,#2a1166,#06040e 65%) center/cover;transition:.35s}
+.reel em{font-style:normal;font-size:1.4rem}
+.reel strong{width:58px;height:58px;border-radius:50%;border:1px solid #c9b4ff;display:grid;place-items:center;font-size:1.3rem;transition:.35s}
+.reel b{font-size:.9rem}.reel small{color:#c9b4ff}
+a.reel:hover,a.reel:focus-visible{transform:translateY(-10px) rotate(-2deg);box-shadow:0 0 45px #8b5cff}
+a.reel:hover strong{background:#8b5cff;color:#000;scale:1.2}
+.reel.empty{border-style:dashed;opacity:.6}
+.counts{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 10px}
 </style>
 </head>
 <body>
@@ -80,6 +109,9 @@ body::before{content:"";position:fixed;inset:45% 0 0;z-index:-1;background:linea
   <button class="btn" id="ready">I am ready</button>
 </div></div>
 <div id="veil"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/fontawesome.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/brands.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/solid.min.js"></script>
 <script>
 // ===================== EDIT YOUR CONTENT HERE =====================
 const SITE = {
@@ -88,7 +120,14 @@ const SITE = {
     role: 'Senior Copywriter, Prixa Digital',
     bio: 'An engineer’s mind with a writer’s pulse. I build campaigns with structure and spark.'
   },
-  links: { Facebook: '', Instagram: '', LinkedIn: '', Email: 'mailto:aseemaryal2020@gmail.com' }, // paste full https:// links
+  links: { // paste full https:// links
+    Instagram: 'https://www.instagram.com/ashu.in_frenzy/',
+    TikTok: 'https://www.tiktok.com/@ashimaa_17',
+    LinkedIn: 'https://www.linkedin.com/in/aseem-aryal-64b1092ba/',
+    Facebook: 'https://www.facebook.com/ashimaryal17',
+    YouTube: 'https://www.youtube.com/@aseemaryal.09',
+    Email: 'mailto:aseemaryal2020@gmail.com'
+  },
   words: [ // your best copy lines (these are samples)
     'Some brands shout. Yours will be remembered.',
     'Climb past the noise.',
@@ -139,6 +178,31 @@ const SITE = {
     create: `Write your Creator Ashu brief here.`
   },
   headlines: ['Your brand, but people actually remember it.', 'Stop the scroll. Start the story.', 'We had you at the first line.'],
+  // VIDEOS. Type your real numbers inside the quotes, e.g. views: '1.2M'. cover: thumbnail in the images folder.
+  tiktoks: [
+    {title: 'TikTok viral 01', link: 'https://www.tiktok.com/@watch_dgo/video/7653142147142520085', views: '', likes: '', comments: '', shares: '', cover: 'tiktok1.jpg'},
+    {title: 'TikTok viral 02', link: 'https://www.tiktok.com/@watch_dgo/video/7653818086742953237', views: '', likes: '', comments: '', shares: '', cover: 'tiktok2.jpg'},
+    {title: 'TikTok viral 03', link: 'https://www.tiktok.com/@watch_dgo/video/7644595766488468756', views: '', likes: '', comments: '', shares: '', cover: 'tiktok3.jpg'},
+    {title: 'TikTok viral 04', link: 'https://www.tiktok.com/@watch_dgo/video/7641942200586112277', views: '', likes: '', comments: '', shares: '', cover: 'tiktok4.jpg'},
+  ],
+  reels: [
+    {title: 'Reel 01', link: 'https://www.instagram.com/reel/DfjSRDHAv18/', views: '', likes: '', comments: '', shares: '', cover: 'reel1.jpg'},
+    {title: 'Reel 02', link: 'https://www.instagram.com/reel/DgVAAgzA2Ss/', views: '', likes: '', comments: '', shares: '', cover: 'reel2.jpg'},
+    {title: 'Reel 03', link: 'https://www.instagram.com/reel/Daz9rgEnIgA/', views: '', likes: '', comments: '', shares: '', cover: 'reel3.jpg'},
+    {title: 'Reel 04', link: 'https://www.instagram.com/reel/Da5X-bXAr62/', views: '', likes: '', comments: '', shares: '', cover: 'reel4.jpg'},
+    {title: 'Reel 05', link: 'https://www.instagram.com/reel/DbS1-1hkk43/', views: '', likes: '', comments: '', shares: '', cover: 'reel5.jpg'},
+    {title: 'Reel 06', link: 'https://www.instagram.com/reel/DbdMDjKDyPh/', views: '', likes: '', comments: '', shares: '', cover: 'reel6.jpg'},
+  ],
+  brandVideos: [
+    {title: 'Brand viral 01', link: '', views: '', likes: '', comments: '', shares: '', cover: 'brand1.jpg'},
+    {title: 'Brand viral 02', link: '', views: '', likes: '', comments: '', shares: '', cover: 'brand2.jpg'},
+    {title: 'Brand viral 03', link: '', views: '', likes: '', comments: '', shares: '', cover: 'brand3.jpg'},
+  ],
+  youtube: [
+    {title: 'Best creation 01', link: '', views: '', likes: '', comments: '', shares: '', cover: 'youtube1.jpg'},
+    {title: 'Best creation 02', link: '', views: '', likes: '', comments: '', shares: '', cover: 'youtube2.jpg'},
+    {title: 'Best creation 03', link: '', views: '', likes: '', comments: '', shares: '', cover: 'youtube3.jpg'},
+  ],
   blocks: [ // ADD NEW CONTENT HERE. page can be: home, copy, create, contact, social
     {page: 'copy', title: 'A new block', text: 'Write anything here.', link: ''}
   ]
@@ -177,7 +241,8 @@ const PAGES={
     const meter=el('p','',app),bar=el('progress','',app),seen=new Set(),total=SITE.stats.length+SITE.skills.length;bar.max=total;bar.setAttribute('aria-label','Unlocked');
     const update=()=>{bar.value=seen.size;meter.textContent=seen.size===total?'★ All unlocked. You clearly need a copywriter.':`${seen.size} / ${total} unlocked`;};
     const card=(front,back,box,cls)=>{const b=el('button','',box,cls);b.type='button';const f=el('b',front,b),h=el('span',back,b,'hid');
-      b.onpointerenter=b.onfocus=b.onclick=()=>{b.classList.add('got');seen.add(front);update();};return f;};
+      const show=()=>{b.classList.add('on','got');seen.add(front);update();},hide=()=>b.classList.remove('on');
+      b.onpointerenter=b.onfocus=show;b.onclick=()=>{b.focus();show();};b.onpointerleave=b.onblur=hide;return f;};
     const big=el('div','',app,'list');
     SITE.stats.forEach(([n,label,line])=>{const f=card(n.toLocaleString()+'+',label+'. '+line,big,'stat');});update();
     el('h2','Worlds I have written for',app);const ind=el('div','',app,'list');SITE.industries.forEach(x=>el('span',x,ind,'chip'));
@@ -193,9 +258,24 @@ const PAGES={
     name.placeholder='Your name';msg.placeholder='What are we making?';name.required=msg.required=true;name.setAttribute('aria-label','Your name');msg.setAttribute('aria-label','Your project');
     el('button','Send',f,'btn');el('p','Opens your email app.',f);
     f.onsubmit=e=>{e.preventDefault();location.href=SITE.links.Email+'?subject='+encodeURIComponent(`Hiring the ${who}: ${name.value}`)+'&body='+encodeURIComponent(msg.value);};},
-  social(){el('h1','My orbit',app);el('p','Pick a planet.',app);const l=el('div','',app,'list');l.style.gap='40px';
-    Object.entries(SITE.links).forEach(([n,u])=>{const a=el('a',n,l,'planet');if(u){a.href=u;if(!u.startsWith('mailto')){a.target='_blank';a.rel='noopener';}}else{a.href='#social';a.title='Link coming soon';}});}
+  social(){el('h1','My orbit',app);el('p','Catch a satellite. Hover to hold the orbit still.',app);
+    const o=el('div','',app,'orbit');el('a','ASHU',o,'core').href='#create';
+    const list=Object.entries(SITE.links);
+    list.forEach(([n,u],k)=>{const a=el('a','',o,'sat'+(k%2?' far':''));a.style.setProperty('--a',k*360/list.length+'deg');a.setAttribute('aria-label',n);
+      icon(ICONS[n]||'fa-solid fa-link',a);el('span',u?n:n+' soon',a);
+      if(u){a.href=u;if(!u.startsWith('mailto')){a.target='_blank';a.rel='noopener';}}else{a.href='#social';a.classList.add('soon');}});
+    shelf('Spotlight: TikTok virals',SITE.tiktoks,'TikTok');
+    shelf('Instagram virals and presenting',SITE.reels,'Instagram');
+    shelf('Viral brand videos',SITE.brandVideos,'Brand');
+    shelf('YouTube: best creations so far',SITE.youtube,'YouTube');}
 };
+const ICONS={Instagram:'fa-brands fa-instagram',TikTok:'fa-brands fa-tiktok',LinkedIn:'fa-brands fa-linkedin-in',Facebook:'fa-brands fa-facebook-f',YouTube:'fa-brands fa-youtube',Email:'fa-solid fa-envelope',Brand:'fa-solid fa-bolt'};
+function icon(cls,box){el('i','',el('em','',box),cls);}
+function shelf(title,list,kind){el('h2',title,app);const g=el('div','',app,'reels');
+  list.forEach(v=>{const a=el(v.link?'a':'div','',g,'reel'+(v.link?'':' empty'));if(v.link){a.href=v.link;a.target='_blank';a.rel='noopener';}
+    if(v.cover)a.style.backgroundImage=`linear-gradient(transparent 40%,#000c),url("images/${v.cover}")`;
+    icon(ICONS[kind],a);el('strong',v.link?'▶':'+',a);el('b',v.title,a);const c=el('span','',a,'counts');[['views','👁'],['likes','♥'],['comments','💬'],['shares','↗']].forEach(([k,sign])=>{if(v[k]){const x=el('small',sign+' '+v[k],c);x.title=k;x.setAttribute('aria-label',v[k]+' '+k);}});
+    if(!c.children.length)el('small',v.link?'Watch now':'Space reserved',c);});}
 
 function route(){
   clearInterval(tick);cancelAnimationFrame(frame);app.textContent='';
@@ -207,6 +287,7 @@ function route(){
   scrollTo(0,0);
 }
 for(let i=0;i<30;i++){const d=el('i','',document.body,'mote');d.style.left=Math.random()*100+'%';d.style.animationDuration=9+Math.random()*14+'s';d.style.animationDelay=-Math.random()*20+'s';}
+addEventListener('pointerdown',e=>document.querySelectorAll('.on').forEach(c=>{if(!c.contains(e.target)){c.classList.remove('on');c.blur();}}));
 addEventListener('hashchange',route);route();
 
 const world=$('world');world.classList.add('dim');world.inert=true;
