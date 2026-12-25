@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aseem Aryal's Content World</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23160a33' stroke='%238b5cff' stroke-width='4'/%3E%3Cpath d='M10 45L23 18l13 27M16 36h14M28 45L41 18l13 27M34 36h14' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta name="claude:search" content="Aseem Aryal’s portfolio as a senior copywriter and content creator. Visitors enter through a gate, choose between two sides, and find work, hiring and social pages. Dark violet glowing design.">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;800&display=swap" rel="stylesheet">
 <style>
@@ -77,7 +78,7 @@ body::before{content:"";position:fixed;inset:45% 0 0;z-index:-1;background:linea
 .stat.on .hid,button.item.on .hid{opacity:1}
 .stat.got{border-color:#8b5cff}
 .orbit{--s:min(560px,92vw);position:relative;width:var(--s);height:var(--s);margin:20px auto;border-radius:50%;background:radial-gradient(circle,#4a1fb855,transparent 60%)}
-.orbit::before,.orbit::after{content:"";position:absolute;inset:23%;border:1px dashed #8b5cff66;border-radius:50%}
+.orbit::before,.orbit::after{content:"";pointer-events:none;position:absolute;inset:23%;border:1px dashed #8b5cff66;border-radius:50%}
 .orbit::after{inset:7%}
 .core{position:absolute;inset:0;margin:auto;width:23%;height:23%;border-radius:50%;display:grid;place-items:center;font-weight:800;background:radial-gradient(circle at 30% 30%,#8b5cff,#14082f 70%);box-shadow:0 0 60px #8b5cff}
 .sat{--r:calc(var(--s)*.27);position:absolute;top:50%;left:50%;width:74px;height:74px;margin:-37px;border-radius:50%;display:grid;place-items:center;background:#0d0820;border:1px solid #8b5cff;box-shadow:0 0 18px #8b5cff88;transform:rotate(var(--a)) translate(var(--r)) rotate(calc(-1*var(--a)));animation:orbit 40s linear infinite}
@@ -97,6 +98,17 @@ a.reel:hover,a.reel:focus-visible{transform:translateY(-10px) rotate(-2deg);box-
 a.reel:hover strong{background:#8b5cff;color:#000;scale:1.2}
 .reel.empty{border-style:dashed;opacity:.6}
 .counts{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 10px}
+.spark{position:fixed;width:6px;height:6px;margin:-3px;border-radius:50%;background:#c9b4ff;box-shadow:0 0 10px #8b5cff;pointer-events:none;z-index:20;animation:spark .7s ease-out forwards}
+@keyframes spark{to{translate:var(--x) var(--y);opacity:0;scale:.2}}
+.core{z-index:1;font-size:.85rem;text-align:center;animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 110px #8b5cff}}
+.comet{position:absolute;inset:7%;border-radius:50%;pointer-events:none;background:conic-gradient(transparent 78%,#c9b4ff);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 0);mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 0);animation:spin 6s linear infinite}
+.comet.two{inset:23%;animation:spin 4s linear infinite reverse}
+@keyframes spin{to{rotate:360deg}}
+.dock{display:flex;flex-wrap:wrap;justify-content:center;margin-top:44px}.dock em{font-style:normal}
+.reel{position:relative;overflow:hidden;cursor:pointer}
+.reel::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 40%,#c9b4ff44 50%,transparent 60%);translate:-120% 0;transition:translate .7s}
+.reel:hover::after{translate:120% 0}
 </style>
 </head>
 <body>
@@ -259,11 +271,13 @@ const PAGES={
     el('button','Send',f,'btn');el('p','Opens your email app.',f);
     f.onsubmit=e=>{e.preventDefault();location.href=SITE.links.Email+'?subject='+encodeURIComponent(`Hiring the ${who}: ${name.value}`)+'&body='+encodeURIComponent(msg.value);};},
   social(){el('h1','My orbit',app);el('p','Catch a satellite. Hover to hold the orbit still.',app);
-    const o=el('div','',app,'orbit');el('a','ASHU',o,'core').href='#create';
+    const o=el('div','',app,'orbit');const core=el('a','ASHU',o,'core');core.href='#create';el('i','',o,'comet');el('i','',o,'comet two');
     const list=Object.entries(SITE.links);
     list.forEach(([n,u],k)=>{const a=el('a','',o,'sat'+(k%2?' far':''));a.style.setProperty('--a',k*360/list.length+'deg');a.setAttribute('aria-label',n);
       icon(ICONS[n]||'fa-solid fa-link',a);el('span',u?n:n+' soon',a);
-      if(u){a.href=u;if(!u.startsWith('mailto')){a.target='_blank';a.rel='noopener';}}else{a.href='#social';a.classList.add('soon');}});
+      if(u){a.href=u;if(!u.startsWith('mailto')){a.target='_blank';a.rel='noopener';}}else{a.href='#social';a.classList.add('soon');}
+      a.onpointerenter=a.onfocus=()=>core.textContent=n;a.onpointerleave=a.onblur=()=>core.textContent='ASHU';a.addEventListener('click',burst);});
+    const dock=el('div','',app,'dock');list.forEach(([n,u])=>{if(!u)return;const a=el('a','',dock,'btn');a.href=u;if(!u.startsWith('mailto')){a.target='_blank';a.rel='noopener';}icon(ICONS[n]||'fa-solid fa-link',a);el('span',' '+n,a);a.addEventListener('click',burst);});
     shelf('Spotlight: TikTok virals',SITE.tiktoks,'TikTok');
     shelf('Instagram virals and presenting',SITE.reels,'Instagram');
     shelf('Viral brand videos',SITE.brandVideos,'Brand');
@@ -271,9 +285,14 @@ const PAGES={
 };
 const ICONS={Instagram:'fa-brands fa-instagram',TikTok:'fa-brands fa-tiktok',LinkedIn:'fa-brands fa-linkedin-in',Facebook:'fa-brands fa-facebook-f',YouTube:'fa-brands fa-youtube',Email:'fa-solid fa-envelope',Brand:'fa-solid fa-bolt'};
 function icon(cls,box){el('i','',el('em','',box),cls);}
+function burst(e){for(let i=0;i<14;i++){const p=el('i','',document.body,'spark');p.style.left=e.clientX+'px';p.style.top=e.clientY+'px';const q=i/14*6.283;
+  p.style.setProperty('--x',Math.cos(q)*90+'px');p.style.setProperty('--y',Math.sin(q)*90+'px');setTimeout(()=>p.remove(),700);}}
 function shelf(title,list,kind){el('h2',title,app);const g=el('div','',app,'reels');
   list.forEach(v=>{const a=el(v.link?'a':'div','',g,'reel'+(v.link?'':' empty'));if(v.link){a.href=v.link;a.target='_blank';a.rel='noopener';}
     if(v.cover)a.style.backgroundImage=`linear-gradient(transparent 40%,#000c),url("images/${v.cover}")`;
+    a.onpointermove=e=>{const r=a.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;a.style.transform=`perspective(600px) rotateY(${x*18}deg) rotateX(${-y*18}deg) translateY(-8px)`;};
+    a.onpointerleave=()=>a.style.transform='';
+    if(v.link)a.addEventListener('click',burst);else{a.tabIndex=0;a.setAttribute('role','button');a.onclick=e=>{burst(e);a.querySelector('.counts').textContent='Coming soon ✦';};}
     icon(ICONS[kind],a);el('strong',v.link?'▶':'+',a);el('b',v.title,a);const c=el('span','',a,'counts');[['views','👁'],['likes','♥'],['comments','💬'],['shares','↗']].forEach(([k,sign])=>{if(v[k]){const x=el('small',sign+' '+v[k],c);x.title=k;x.setAttribute('aria-label',v[k]+' '+k);}});
     if(!c.children.length)el('small',v.link?'Watch now':'Space reserved',c);});}
 
